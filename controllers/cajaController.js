@@ -1,5 +1,5 @@
 const Caja = require('../models/Caja');
-const Cita = require('../models/Cita'); 
+const Cita = require('../models/Citas');
 
 // 1. Abrir la caja del día
 const abrirCaja = async (req, res) => {
@@ -22,6 +22,16 @@ const abrirCaja = async (req, res) => {
     } catch (error) {
         console.log(error);
         res.status(500).json({ ok: false, msg: 'Error al abrir la caja' });
+    }
+};
+
+const obtenerCajaActiva = async (req, res) => {
+    try {
+        const cajaActiva = await Caja.findOne({ estado: 'Abierta' });
+        return res.status(200).json({ ok: true, caja: cajaActiva || null });
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({ ok: false, msg: 'Error al obtener la caja activa' });
     }
 };
 
@@ -65,7 +75,7 @@ const cerrarCaja = async (req, res) => {
         finDia.setHours(23, 59, 59, 999);
 
         const citasDelDia = await Cita.find({
-            estado: 'Completado',
+            estado: 'completada',
             fecha: { $gte: inicioDia, $lte: finDia }
         });
 
@@ -75,9 +85,9 @@ const cerrarCaja = async (req, res) => {
         let tarjeta = 0;
 
         citasDelDia.forEach(cita => {
-            if (cita.metodoPago === 'Efectivo') efectivo += cita.montoPagado || 0;
-            if (cita.metodoPago === 'Transferencia') transferencia += cita.montoPagado || 0;
-            if (cita.metodoPago === 'Tarjeta') tarjeta += cita.montoPagado || 0;
+            if (cita.metodo_pago === 'efectivo') efectivo += cita.total || 0;
+            if (cita.metodo_pago === 'transferencia') transferencia += cita.total || 0;
+            if (cita.metodo_pago === 'tarjeta') tarjeta += cita.total || 0;
         });
 
         // 4. Calcular el total de egresos
@@ -113,6 +123,7 @@ const cerrarCaja = async (req, res) => {
 
 module.exports = {
     abrirCaja,
+    obtenerCajaActiva,
     registrarEgreso,
     cerrarCaja
 };

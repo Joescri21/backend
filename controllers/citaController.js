@@ -51,7 +51,18 @@ exports.crearCita = async (req, res) => {
 // 2. Obtener todas las Citas (Igual que antes)
 exports.obtenerCitas = async (req, res) => {
     try {
-        const citas = await Cita.find()
+        const { fecha } = req.query;
+        const query = {};
+
+        if (fecha) {
+            const inicio = new Date(fecha);
+            inicio.setHours(0, 0, 0, 0);
+            const fin = new Date(fecha);
+            fin.setHours(23, 59, 59, 999);
+            query.fecha = { $gte: inicio, $lte: fin };
+        }
+
+        const citas = await Cita.find(query)
             .populate('cliente', 'nombre telefono') // Trae nombre y cel de la clienta
             .populate('servicio', 'nombre precio')  // Trae detalles del servicio
             .populate('empleado', 'nombre apellido'); // Trae datos de la estilista

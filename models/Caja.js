@@ -1,35 +1,35 @@
-const { Schema, model } = requiere('mongoose');
+const { Schema, model } = require('mongoose');
 
 const CajaSchema = Schema({
-    montoInicial:{
+    montoInicial: {
         type: Number,
         required: [true, 'El monto inicial es obligatorio'],
-        default: 0
+        default: 0,
     },
     ingresosEfectivo: {
-        type:Number,
-        defulat:0
+        type: Number,
+        default: 0,
     },
     ingresosTransferencia: {
-        type:number,
-        default:0
-    },
-    ingresoTarjeta:{
         type: Number,
-        default:0
+        default: 0,
+    },
+    ingresosTarjeta: {
+        type: Number,
+        default: 0,
     },
     egresos: [{
         concepto: { type: String, required: true},
         monto: { type: Number, required: true}
     }],
-    montoFinalCierre:{
+    montoFinalCierre: {
         type: Number,
-        default: 0
+        default: 0,
     },
-    estado:{
+    estado: {
         type: String,
-        enum: ['Abierto, Cerrado'],
-        default: 'Abierto'
+        enum: ['Abierta', 'Cerrada'],
+        default: 'Abierta',
     },
     fecha: {
         type: Date,

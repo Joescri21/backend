@@ -19,6 +19,7 @@ app.use('/api/servicios', require('./routes/servicioRoutes'));
 app.use('/api/empleados', require('./routes/empleadoRoutes'));
 app.use('/api/clientes', require('./routes/clienteRoutes'));
 app.use('/api/citas', require('./routes/citaRoutes'));
+app.use('/api/caja', require('./routes/cajaRoutes'));
 app.use('/api/auth', require('./routes/auth'));
 
 //Ruta de prueba inicial

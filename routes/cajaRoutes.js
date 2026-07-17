@@ -1,11 +1,14 @@
 const { Router } = require('express');
-const { abrirCaja, registrarEgreso, cerrarCaja } = require('../controllers/caja');
+const { abrirCaja, obtenerCajaActiva, registrarEgreso, cerrarCaja } = require('../controllers/cajaController');
 const { validarJWT } = require('../middlewares/validar-jwt'); // Tu middleware de seguridad
 
 const router = Router();
 
 // Todas las operaciones de caja requerirán estar logueado
 router.use(validarJWT);
+
+// GET -> /api/caja/activa
+router.get('/activa', obtenerCajaActiva);
 
 // POST -> /api/caja
 router.post('/', abrirCaja);
