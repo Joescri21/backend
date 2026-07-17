@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 exports.registrarUsuario = async (req, res) => {
     try {
         const { username, password } = req.body;
-        const usernameNormalizado = username?.toLowerCase?.() || username;
+        const usernameNormalizado = username?.trim?.().toLowerCase?.() || username;
 
         // Validar si ya existe el nombre de usuario
         let usuarioExistente = await Usuario.findOne({ username: usernameNormalizado });
@@ -30,7 +30,7 @@ exports.registrarUsuario = async (req, res) => {
 exports.loginUsuario = async (req, res) => {
     try {
         const { username, password } = req.body;
-        const usernameNormalizado = username?.toLowerCase?.() || username;
+        const usernameNormalizado = username?.trim?.().toLowerCase?.() || username;
 
         // Verificar si el username existe
         const usuario = await Usuario.findOne({ username: usernameNormalizado });
